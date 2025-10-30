@@ -1,0 +1,88 @@
+openapi: 3.0.1
+info:
+  title: EcoLogistics Envios API
+  version: 1.0.0
+  description: API RESTful para la consulta y registro de envíos de EcoLogistics.
+servers:
+  - url: http://localhost:8080/api
+    description: Servidor de desarrollo local
+paths:
+  /envios:
+    get:
+      summary: Listar todos los envíos
+      operationId: listarEnvios
+      description: Obtiene una lista de todos los envíos actualmente en memoria.
+      responses:
+        '200':
+          description: Lista de envíos recuperada con éxito.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Envio'
+    post:
+      summary: Registrar un nuevo envío
+      operationId: registrarEnvio
+      description: Añade un nuevo envío a la lista en memoria. El ID es generado automáticamente.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EnvioInput'
+      responses:
+        '200':
+          description: Envío registrado con éxito.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envio'
+  /envios/{id}:
+    get:
+      summary: Obtener un envío por ID
+      operationId: obtenerEnvio
+      description: Obtiene los detalles de un envío específico usando su ID.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: El ID del envío a recuperar.
+      responses:
+        '200':
+          description: Envío encontrado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envio'
+        '404':
+          description: Envío no encontrado.
+components:
+  schemas:
+    Envio:
+      type: object
+      properties:
+        id:
+          type: string
+          description: ID único del envío (asignado por el sistema).
+        cliente:
+          type: string
+          description: Nombre del cliente.
+        direccion:
+          type: string
+          description: Dirección de entrega.
+        estado:
+          type: string
+          description: Estado actual del envío (Ej. Pendiente, En Tránsito, Entregado).
+    EnvioInput:
+      type: object
+      description: Envío sin el ID (para creación).
+      properties:
+        cliente:
+          type: string
+        direccion:
+          type: string
+        estado:
+          type: string

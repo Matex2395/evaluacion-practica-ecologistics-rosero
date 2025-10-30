@@ -1,0 +1,140 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+    "name": "EcoLogistics Examen Práctico Integración de Sistemas P1",
+    "description": "Colección de pruebas para validar la API REST de Envíos de EcoLogistics S.A.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET /envios (Listar todos los envíos)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Response es un JSON Array\", function () {",
+              "    pm.response.to.be.json;",
+              "    pm.expect(pm.response.json()).to.be.an('array');",
+              "});",
+              "pm.test(\"Contiene 3 registros de la carga CSV\", function () {",
+              "    pm.expect(pm.response.json().length).to.be.at.least(3);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/envios",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "envios"
+          ]
+        },
+        "description": "Obtiene la lista completa de envíos cargados desde el CSV."
+      },
+      "response": []
+    },
+    {
+      "name": "GET /envios/{id} (Obtener ID 2)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Cliente es Silvia Godoy\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.cliente).to.eql(\"Silvia Godoy\");",
+              "    pm.expect(jsonData.id).to.eql(\"2\");",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/envios/2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "envios",
+            "2"
+          ]
+        },
+        "description": "Obtiene un envío específico por su ID."
+      },
+      "response": []
+    },
+    {
+      "name": "POST /envios (Registrar Nuevo)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Respuesta incluye el nuevo cliente y un ID (ej. 4)\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.cliente).to.eql(\"Carlos Ruiz\");",
+              "    pm.expect(jsonData.id).to.exist;",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cliente\": \"Carlos Ruiz\",\n  \"direccion\": \"Avenida 100\",\n  \"estado\": \"Pendiente\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/envios",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "envios"
+          ]
+        },
+        "description": "Registra un nuevo envío en memoria."
+      },
+      "response": []
+    }
+  ]
+}
